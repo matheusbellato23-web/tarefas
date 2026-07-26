@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tarefas Pessoal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">G</div>
+        <span class="brand-name">Gestor Pro</span>
+      </div>
+      <nav>
+        <ul class="nav-menu">
+          <li>
+            <a class="nav-item active" data-view="dashboard">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="list">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              Tarefas
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="board">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+              Kanban
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="calendar">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Calendário
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary" id="theme-toggle" style="justify-content: center; width: 100%;">
+          <span id="theme-icon">🌙</span> Tema Escuro
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="top-nav">
+        <h1 class="view-title" id="view-title">Dashboard</h1>
+        <div class="actions-bar">
+          <button class="btn btn-primary" id="new-task-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Nova Tarefa
+          </button>
+        </div>
+      </header>
+
+      <div class="view-container">
+        <!-- Dashboard View -->
+        <section class="view-panel active" id="view-dashboard">
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-title">Tarefas Pendentes</div>
+              <div class="card-value" id="dash-pending-count">0</div>
+              <div class="card-desc">Planejadas ou Em Progresso</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Concluídas (Hoje)</div>
+              <div class="card-value" id="dash-completed-count">0</div>
+              <div class="card-desc">Progresso diário</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Taxa de Conclusão</div>
+              <div class="card-value" id="dash-completion-rate">0%</div>
+              <div class="card-desc">Geral</div>
+            </div>
+          </div>
+          
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-title">Tarefas por Categoria</div>
+              <div class="chart-container" id="category-chart"></div>
+            </div>
+            <div class="card chart-card" style="text-align: center;">
+              <div class="card-title">Prioridades</div>
+              <div class="pie-chart-mock" id="priority-pie">
+                <div class="pie-chart-center"></div>
+              </div>
+              <div class="legend-list">
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--danger);"></div>
+                  <span>Alta</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--warning);"></div>
+                  <span>Média</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--success);"></div>
+                  <span>Baixa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- List View -->
+        <section class="view-panel" id="view-list">
+          <div class="list-filters">
+            <input type="text" class="search-input" id="search-tasks" placeholder="Buscar tarefas...">
+            <select class="filter-select" id="filter-priority">
+              <option value="all">Prioridades</option>
+              <option value="high">Alta</option>
+              <option value="medium">Média</option>
+              <option value="low">Baixa</option>
+            </select>
+            <select class="filter-select" id="filter-category">
+              <option value="all">Categorias</option>
+              <option value="Trabalho">Trabalho</option>
+              <option value="Pessoal">Pessoal</option>
+              <option value="Estudo">Estudo</option>
+              <option value="Saúde">Saúde</option>
+            </select>
+          </div>
+          
+          <div class="list-table-container">
+            <table class="list-table">
+              <thead>
+                <tr>
+                  <th>Tarefa</th>
+                  <th>Categoria</th>
+                  <th>Prioridade</th>
+                  <th>Prazo</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="task-list-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Kanban Board View -->
+        <section class="view-panel" id="view-board">
+          <div class="board-columns">
+            <div class="board-column" data-status="todo">
+              <div class="column-header">
+                <span class="column-title"><span class="status-dot" style="background-color: var(--text-muted);"></span> A Fazer</span>
+                <span class="column-badge" id="todo-badge">0</span>
+              </div>
+              <div class="board-cards" id="todo-cards"></div>
+            </div>
+            <div class="board-column" data-status="in-progress">
+              <div class="column-header">
+                <span class="column-title"><span class="status-dot" style="background-color: var(--accent);"></span> Em Progresso</span>
+                <span class="column-badge" id="in-progress-badge">0</span>
+              </div>
+              <div class="board-cards" id="in-progress-cards"></div>
+            </div>
+            <div class="board-column" data-status="review">
+              <div class="column-header">
+                <span class="column-title"><span class="status-dot" style="background-color: var(--warning);"></span> Revisão</span>
+                <span class="column-badge" id="review-badge">0</span>
+              </div>
+              <div class="board-cards" id="review-cards"></div>
+            </div>
+            <div class="board-column" data-status="done">
+              <div class="column-header">
+                <span class="column-title"><span class="status-dot" style="background-color: var(--success);"></span> Concluído</span>
+                <span class="column-badge" id="done-badge">0</span>
+              </div>
+              <div class="board-cards" id="done-cards"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calendar View -->
+        <section class="view-panel" id="view-calendar">
+          <div class="calendar-view-header">
+            <div class="segmented-control" id="calendar-mode-toggle">
+              <button class="segment-btn active" data-mode="month">Mês</button>
+              <button class="segment-btn" data-mode="week">Semana</button>
+              <button class="segment-btn" data-mode="day">Dia</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <h2 class="calendar-header-title" id="calendar-month-year">Janeiro 2026</h2>
+              <div class="segmented-control">
+                <button class="segment-btn" id="calendar-prev-btn" style="padding: 4px 10px;">&lt;</button>
+                <button class="segment-btn" id="calendar-next-btn" style="padding: 4px 10px;">&gt;</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Month Grid Holder -->
+          <div id="calendar-month-container">
+            <div class="calendar-month-grid" id="calendar-grid"></div>
+          </div>
+
+          <!-- Timeline Holder (For Week/Day) -->
+          <div id="calendar-timeline-container" style="display: none;">
+            <div class="timeline-container">
+              <div class="timeline-header">
+                <div class="timeline-axis-header"></div>
+                <div class="timeline-columns-header" id="timeline-cols-header"></div>
+              </div>
+              <div class="timeline-body-scroll">
+                <div class="timeline-hours-axis" id="timeline-hours-axis"></div>
+                <div class="timeline-grid-wrapper">
+                  <div class="timeline-grid-lines" id="timeline-grid-lines"></div>
+                  <div class="timeline-columns-header" id="timeline-cols-body" style="position: absolute; top:0; left:0; right:0; bottom:0;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Day Detail Drawer (Right panel iframe replacement) -->
+  <div class="day-drawer" id="day-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title" id="drawer-date-title">Data</div>
+      <button class="close-btn" id="close-drawer-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+    <div class="drawer-body" id="drawer-tasks-list">
+      <!-- List of day's tasks -->
+    </div>
+    <div class="drawer-footer">
+      <button class="btn btn-primary" id="drawer-add-task-btn" style="width: 100%; justify-content: center;">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Adicionar Nova Tarefa
+      </button>
+    </div>
+  </div>
+
+  <!-- Task Modals -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-task-title">Nova Tarefa</h3>
+        <button class="close-btn" id="close-modal-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <div class="form-group">
+          <label for="task-title">Título</label>
+          <input type="text" class="form-control" id="task-title" required placeholder="Título da tarefa...">
+        </div>
+        <div class="form-group">
+          <label for="task-description">Descrição</label>
+          <textarea class="form-control" id="task-description" rows="2" placeholder="Detalhes da tarefa..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="task-category">Categoria</label>
+          <input type="text" class="form-control" id="task-category" list="categories-list" required placeholder="Trabalho, Pessoal...">
+          <datalist id="categories-list">
+            <option value="Trabalho">
+            <option value="Pessoal">
+            <option value="Estudo">
+            <option value="Saúde">
+          </datalist>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label for="task-priority">Prioridade</label>
+            <select class="form-control" id="task-priority">
+              <option value="low">Baixa</option>
+              <option value="medium">Média</option>
+              <option value="high">Alta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-status">Status</label>
+            <select class="form-control" id="task-status">
+              <option value="todo">A Fazer</option>
+              <option value="in-progress">Em Progresso</option>
+              <option value="review">Revisão</option>
+              <option value="done">Concluído</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px;">
+          <div class="form-group">
+            <label for="task-deadline">Data e Hora de Início</label>
+            <input type="datetime-local" class="form-control" id="task-deadline" required>
+          </div>
+          <div class="form-group">
+            <label for="task-duration">Duração (Minutos)</label>
+            <input type="number" class="form-control" id="task-duration" min="5" value="60" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="task-recurrence">Recorrência</label>
+          <select class="form-control" id="task-recurrence">
+            <option value="none">Não repete</option>
+            <option value="daily">Diariamente</option>
+            <option value="weekly">Semanalmente</option>
+            <option value="monthly">Mensalmente</option>
+            <option value="yearly">Anualmente</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-task-btn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dynamic Detail popover / overlay -->
+  <div class="popover-detail" id="popover-detail">
+    <div class="popover-header" id="popover-title">Título da Tarefa</div>
+    <div id="popover-body" style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.4;">Descrição curta...</div>
+    <div id="popover-meta" style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Data, recorrência, prioridade...</div>
+    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button class="btn btn-secondary" id="popover-close-btn" style="padding: 4px 8px; font-size: 0.75rem;">Fechar</button>
+      <button class="btn btn-secondary" id="popover-edit-btn" style="padding: 4px 8px; font-size: 0.75rem;">Editar</button>
+    </div>
+  </div>
+
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
