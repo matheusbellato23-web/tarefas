@@ -1,5 +1,5 @@
 {
-  "name": "gestor-tarefas",
+  "name": "gestao-tarefas",
   "version": "1.0.0",
   "description": "Gestor de Tarefas Pessoal com persistência SQLite e backups automáticos",
   "main": "server.js",
